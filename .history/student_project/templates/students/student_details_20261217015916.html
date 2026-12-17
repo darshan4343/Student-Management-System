@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Student Details</h2>
+
+    {% if student.profile_photo %}
+        <img src="{{ student.profile_photo.url }}"
+            width="150" 
+            height="150"
+            alt="Student Photo">
+            
+    {% endif %}
+
+    <p><strong>ID:</strong> {{ student.id }}</p>
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Phone:</strong> {{ student.phone }}</p>
+    <p><strong>Age:</strong> {{ student.age }}</p>
+    <p><strong>Gender:</strong> {{ student.gender }}</p>
+    <p><strong>Course:</strong> {{ student.course }}</p>
+    <p><strong>Address:</strong> {{ student.address }}</p>
+
+    <a href="{% url 'student_list' %}" class="btn btn-secondary">
+        Back to Students
+    </a>
+
+    <a href="{% url 'update_student' student.id %}"
+       class="btn btn-warning">
+        Edit Student
+    </a>
+
+</div>
+
+{% endblock %}

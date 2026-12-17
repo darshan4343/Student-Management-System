@@ -1,0 +1,65 @@
+/* General Page Styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Main Container */
+
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+
+/* Headings */
+
+h1, h2, h3 {
+    color: #243b55;
+    font-weight: bold;
+}
+
+
+/* Buttons */
+
+.btn {
+    border-radius: 6px;
+    padding: 8px 16px;
+}
+
+
+/* Tables */
+
+table {
+    background-color: white;
+}
+
+table th {
+    background-color: #243b55;
+    color: white;
+}
+
+
+/* Student Images */
+
+.student-photo {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* Forms */
+
+form {
+    margin-top: 20px;
+}
+
+input, select, textarea {
+    margin-bottom: 10px;
+}

@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Student Management Dashboard</h2>
+
+    <!-- Summary Cards -->
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <div class="card bg-primary text-white p-4">
+                <h5>Total Students</h5>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card bg-success text-white p-4">
+                <h5>Total Courses</h5>
+                <h2>{{ total_courses }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Recent Registrations -->
+
+    <div class="card mt-4">
+
+        <div class="card-header">
+            <h5>Recent Registrations</h5>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Registration Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in recent_students %}
+
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.course }}</td>
+                        <td>{{ student.created_date|date:"d-m-Y" }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            No registrations available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- Course-wise Summary -->
+
+    <div class="card mt-4">
+
+        <div class="card-header">
+            <h5>Course-wise Student Summary</h5>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Total Students</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in course_summary %}
+
+                    <tr>
+                        <td>{{ item.course }}</td>
+                        <td>{{ item.total }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            No course information available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <a href="{% url 'student_list' %}" class="btn btn-primary mt-4">
+        View All Students
+    </a>
+
+</div>
+
+{% endblock %}

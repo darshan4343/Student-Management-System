@@ -1,0 +1,26 @@
+
+# Virtual environment
+env/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# Local database files
+db.sqlite3
+
+# Uploaded student photographs
+media/
+
+# VS Code local settings
+.vscode/
+
+# Log files
+*.log

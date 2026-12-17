@@ -1,0 +1,289 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Student Management</h2>
+
+        <a href="{% url 'add_student' %}" class="btn btn-primary">
+            + Add Student
+        </a>
+
+    </div>
+
+
+    <!-- Success Messages -->
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-success alert-dismissible fade show">
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- Search and Filter Section -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form method="GET" class="row g-3">
+
+                <!-- Search -->
+                <div class="col-md-3">
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search name, email, phone..."
+                        value="{{ search_query }}"
+                    >
+
+                </div>
+
+
+                <!-- Course Filter -->
+                <div class="col-md-2">
+
+                    <select name="course" class="form-select">
+
+                        <option value="">All Courses</option>
+
+                        {% for course in courses %}
+
+                            <option value="{{ course }}"
+                                {% if selected_course == course %}
+                                    selected
+                                {% endif %}>
+                                {{ course }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Gender Filter -->
+                <div class="col-md-2">
+
+                    <select name="gender" class="form-select">
+
+                        <option value="">All Genders</option>
+
+                        {% for value, label in gender_choices %}
+
+                            <option value="{{ value }}"
+                                {% if selected_gender == value %}
+                                    selected
+                                {% endif %}>
+                                {{ label }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Sorting -->
+                <div class="col-md-2">
+
+                    <select name="sort" class="form-select">
+
+                        <option value="newest"
+                            {% if sort_by == 'newest' %}selected{% endif %}>
+                            Newest First
+                        </option>
+
+                        <option value="oldest"
+                            {% if sort_by == 'oldest' %}selected{% endif %}>
+                            Oldest First
+                        </option>
+
+                        <option value="name"
+                            {% if sort_by == 'name' %}selected{% endif %}>
+                            Name A-Z
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Search and Clear Buttons -->
+                <div class="col-md-3">
+
+                    <button type="submit" class="btn btn-primary">
+                        Search / Filter
+                    </button>
+
+                    <a href="{% url 'student_list' %}"
+                       class="btn btn-secondary">
+                        Clear
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Student Table -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">All Student Records</h5>
+
+        </div>
+
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for student in students %}
+
+                        <tr>
+
+                            <!-- Student ID -->
+                            <td>{{ student.id }}</td>
+
+
+                            
+                            <td>
+
+                                {% if student.profile_photo %}
+
+                                    <img
+                                        src="{{ student.profile_photo.url }}"
+                                        class="student-photo"
+                                        alt="Student Photo"
+                                    >
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        No Photo
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            
+                            <td>{{ student.name }}</td>
+
+
+                            
+                            <td>{{ student.email }}</td>
+
+
+                            
+                            <td>{{ student.phone }}</td>
+
+
+                            
+                            <td>{{ student.course }}</td>
+
+
+                            
+                            <td>
+
+                                <a href="{% url 'student_details' student.id %}"
+                                   class="btn btn-info btn-sm">
+                                    View
+                                </a>
+
+                                {% if perms.students.change_student %}
+
+                                    <a href="{% url 'update_student' student.id %}"
+                                       class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+
+                                {% endif %}
+
+
+                                {% if perms.students.delete_student %}
+
+                                    <a href="{% url 'delete_student' student.id %}"
+                                       class="btn btn-danger btn-sm">
+                                        Delete
+                                    </a>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="7" class="text-center p-4">
+
+                                <h5>No Student Records Found</h5>
+
+                                <p class="text-muted mb-0">
+                                    Try changing your search or filter.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

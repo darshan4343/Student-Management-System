@@ -1,0 +1,203 @@
+
+/* ---------- General Page Styling ---------- */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #263238;
+    margin: 0;
+}
+
+/* ---------- Navigation Bar ---------- */
+
+.navbar {
+    background-color: #172554 !important;
+    padding: 16px 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar a {
+    color: #e2e8f0;
+}
+
+.navbar a:hover {
+    color: #93c5fd;
+}
+
+/* ---------- Main Container ---------- */
+
+.container {
+    padding-top: 35px;
+    padding-bottom: 40px;
+}
+
+/* ---------- Page Heading ---------- */
+
+h2 {
+    color: #172554;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* ---------- Search and Filter Section ---------- */
+
+form {
+    margin-bottom: 25px;
+}
+
+form input,
+form select {
+    border: 1px solid #d7deea;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+}
+
+.btn-warning {
+    background-color: #f4b400;
+    color: #172554;
+}
+
+/* ---------- Student Records Table ---------- */
+
+.table-responsive {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #172554;
+    color: white;
+    padding: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 13px;
+    border-color: #e5eaf1;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f5ff;
+}
+
+/* ---------- Student Photos ---------- */
+
+.student-photo {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 2px solid #e5eaf1;
+}
+
+/* ---------- Table Action Buttons ---------- */
+
+.table .btn {
+    margin: 2px;
+    min-width: 65px;
+}
+
+
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: #172554;
+    color: white;
+    font-weight: 600;
+    padding: 14px 18px;
+}
+
+
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .table-responsive {
+        padding: 8px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .auth-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+}
